@@ -86,7 +86,7 @@ export default function HistoryView({ onSelectRecord }) {
   };
 
   return (
-    <div className="space-y-6 max-w-5xl mx-auto">
+    <div className="history-view space-y-6 max-w-5xl mx-auto">
       {/* Title & Filters */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-slate-800/80 border border-slate-700/80 rounded-2xl p-6 shadow-xl backdrop-blur-sm">
         <div>

@@ -44,15 +44,15 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-sky-500 selection:text-white">
+    <div className="app-shell min-h-screen flex flex-col font-sans">
       {/* Top Navigation */}
       <Navbar activeTab={activeTab} setActiveTab={setActiveTab} />
 
       {/* Main Container */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <main className="page-container flex-1 w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
         {/* Error Toast */}
         {error && (
-          <div className="max-w-2xl mx-auto mb-6 p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-300 flex items-center justify-between shadow-lg">
+          <div className="error-banner max-w-2xl mx-auto mb-6 p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-300 flex items-center justify-between shadow-lg">
             <div className="flex items-center space-x-3">
               <AlertOctagon className="w-5 h-5 shrink-0 text-rose-400" />
               <p className="text-sm font-medium">{error}</p>
@@ -69,6 +69,36 @@ export default function App() {
         {/* Tab 1: Verify View */}
         {activeTab === 'verify' && (
           <div className="space-y-8">
+            {!verificationResult && !isLoading && (
+              <section className="editorial-hero" aria-labelledby="hero-title">
+                <div className="hero-copy">
+                  <p className="editorial-kicker">
+                    <span className="kicker-rule" />
+                    The verification desk <span className="kicker-divider">/</span> Est. for clarity
+                  </p>
+                  <h1 id="hero-title">
+                    Read past the <em>headline.</em>
+                  </h1>
+                  <p className="hero-description">
+                    Bring a claim, article, or screenshot. We trace it back to evidence, context, and
+                    the sources behind the story.
+                  </p>
+                </div>
+                <div className="hero-index" aria-label="Our approach: evidence, context, clarity">
+                  <p className="hero-index-title">A better kind of second look</p>
+                  <div className="hero-principle">
+                    <span>01</span><strong>Evidence before opinion</strong>
+                  </div>
+                  <div className="hero-principle">
+                    <span>02</span><strong>Context with every claim</strong>
+                  </div>
+                  <div className="hero-principle">
+                    <span>03</span><strong>Sources you can follow</strong>
+                  </div>
+                </div>
+              </section>
+            )}
+
             {!verificationResult && !isLoading && (
               <MultimodalInput onVerify={handleVerify} isLoading={isLoading} />
             )}
@@ -91,13 +121,9 @@ export default function App() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-slate-900 bg-slate-950/60 py-6 text-center text-xs text-slate-500">
-        <p>
-          Trutify • AI-Powered Multimodal News Verification & Misinformation Correction System
-        </p>
-        <p className="mt-1">
-          Designed with Node.js Express, Python FastAPI, MongoDB Atlas, Google Gemini, Tavily & NewsAPI
-        </p>
+      <footer className="site-footer border-t border-slate-900 bg-slate-950/60 py-6 text-center text-xs text-slate-500">
+        <p className="footer-brand">Trutify <span>—</span> The verification desk</p>
+        <p className="mt-1">Evidence first. Context always.</p>
       </footer>
     </div>
   );

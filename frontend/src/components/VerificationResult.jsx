@@ -118,7 +118,7 @@ export default function VerificationResult({ result, onReset }) {
   const hasCorrection = Boolean(verification.corrected_news || verification.corrected_headline);
 
   return (
-    <div className="space-y-6 max-w-4xl mx-auto">
+    <div className="results-view space-y-6 max-w-4xl mx-auto">
       {/* Top Action Bar */}
       <div className="flex items-center justify-between">
         <button

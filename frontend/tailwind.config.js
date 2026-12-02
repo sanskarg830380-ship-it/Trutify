@@ -5,20 +5,20 @@ export default {
     extend: {
       colors: {
         brand: {
-          50: '#f0f7ff',
-          100: '#e0effe',
-          500: '#0284c7',
-          600: '#0369a1',
-          700: '#075985',
-          800: '#0c4a6e',
-          900: '#082f49'
+          50: '#f3f5ef',
+          100: '#e2eae0',
+          500: '#315746',
+          600: '#284a3c',
+          700: '#243f35',
+          800: '#1e382e',
+          900: '#172d25'
         },
         verdict: {
-          verified: '#10b981',
-          false: '#ef4444',
-          misleading: '#f59e0b',
-          partially: '#eab308',
-          unverified: '#6b7280'
+          verified: '#3d694d',
+          false: '#a25243',
+          misleading: '#a87542',
+          partially: '#946634',
+          unverified: '#737d73'
         }
       }
     }

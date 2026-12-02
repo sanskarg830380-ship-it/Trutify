@@ -40,7 +40,7 @@ export default function LoadingState() {
   }, []);
 
   return (
-    <div className="bg-slate-800/80 border border-slate-700/80 rounded-2xl p-8 shadow-xl max-w-2xl mx-auto backdrop-blur-sm text-center">
+    <div className="loading-panel bg-slate-800/80 border border-slate-700/80 rounded-2xl p-8 shadow-xl max-w-2xl mx-auto text-center">
       <div className="inline-flex p-4 rounded-2xl bg-sky-500/10 text-sky-400 mb-6 glow-effect">
         <Loader2 className="w-8 h-8 animate-spin" />
       </div>

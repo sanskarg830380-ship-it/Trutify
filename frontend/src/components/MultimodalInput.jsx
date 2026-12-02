@@ -113,11 +113,7 @@ export default function MultimodalInput({ onVerify, isLoading }) {
   };
 
   return (
-    <div className="bg-slate-800/90 border border-slate-700/80 rounded-2xl p-6 sm:p-8 shadow-2xl relative overflow-hidden backdrop-blur-sm">
-      {/* Background Glow Accents */}
-      <div className="absolute -top-24 -right-24 w-72 h-72 bg-sky-500/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-24 -left-24 w-72 h-72 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-
+    <div className="input-panel bg-slate-800/90 border border-slate-700/80 rounded-2xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
       {/* Header & Modes Selector */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <div>
@@ -131,15 +127,11 @@ export default function MultimodalInput({ onVerify, isLoading }) {
         </div>
 
         {/* Input Mode Tabs */}
-        <div className="flex items-center space-x-1 bg-slate-900/90 p-1.5 rounded-xl border border-slate-700/60 self-start sm:self-auto">
+        <div className="mode-switch self-start sm:self-auto">
           <button
             type="button"
             onClick={() => setActiveMode('claim')}
-            className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
-              activeMode === 'claim'
-                ? 'bg-sky-500 text-white shadow-md shadow-sky-500/25'
-                : 'text-slate-400 hover:text-slate-200'
-            }`}
+            className={`mode-tab ${activeMode === 'claim' ? 'is-active' : ''}`}
           >
             <FileText className="w-3.5 h-3.5" />
             <span>Claim</span>
@@ -147,11 +139,7 @@ export default function MultimodalInput({ onVerify, isLoading }) {
           <button
             type="button"
             onClick={() => setActiveMode('text')}
-            className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
-              activeMode === 'text'
-                ? 'bg-sky-500 text-white shadow-md shadow-sky-500/25'
-                : 'text-slate-400 hover:text-slate-200'
-            }`}
+            className={`mode-tab ${activeMode === 'text' ? 'is-active' : ''}`}
           >
             <AlignLeft className="w-3.5 h-3.5" />
             <span>Raw Text</span>
@@ -159,11 +147,7 @@ export default function MultimodalInput({ onVerify, isLoading }) {
           <button
             type="button"
             onClick={() => setActiveMode('file')}
-            className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
-              activeMode === 'file'
-                ? 'bg-sky-500 text-white shadow-md shadow-sky-500/25'
-                : 'text-slate-400 hover:text-slate-200'
-            }`}
+            className={`mode-tab ${activeMode === 'file' ? 'is-active' : ''}`}
           >
             <UploadCloud className="w-3.5 h-3.5" />
             <span>Image / PDF</span>
@@ -171,11 +155,7 @@ export default function MultimodalInput({ onVerify, isLoading }) {
           <button
             type="button"
             onClick={() => setActiveMode('url')}
-            className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
-              activeMode === 'url'
-                ? 'bg-sky-500 text-white shadow-md shadow-sky-500/25'
-                : 'text-slate-400 hover:text-slate-200'
-            }`}
+            className={`mode-tab ${activeMode === 'url' ? 'is-active' : ''}`}
           >
             <Link2 className="w-3.5 h-3.5" />
             <span>URL</span>
@@ -194,7 +174,7 @@ export default function MultimodalInput({ onVerify, isLoading }) {
             key={idx}
             type="button"
             onClick={() => applyPreset(preset)}
-            className="text-xs bg-slate-900/60 hover:bg-slate-700/60 text-slate-300 hover:text-white px-2.5 py-1 rounded-lg border border-slate-700/50 transition-colors"
+            className="example-chip"
           >
             {preset.label}
           </button>
@@ -214,7 +194,7 @@ export default function MultimodalInput({ onVerify, isLoading }) {
               onChange={(e) => setClaimInput(e.target.value)}
               placeholder="e.g. Earth will temporarily lose gravity for seven seconds tomorrow according to NASA."
               rows={3}
-              className="w-full bg-slate-900/80 border border-slate-700 rounded-xl p-4 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500/50 focus:border-sky-500 text-sm leading-relaxed transition-all"
+              className="editorial-field w-full rounded-xl p-4 text-sm leading-relaxed transition-all"
             />
             <div className="flex justify-between items-center text-xs text-slate-500 mt-1">
               <span>Must be at least 5 characters</span>
@@ -234,7 +214,7 @@ export default function MultimodalInput({ onVerify, isLoading }) {
               onChange={(e) => setTextInput(e.target.value)}
               placeholder="Paste news articles, transcripts, viral social posts, or messaging app forwards here..."
               rows={6}
-              className="w-full bg-slate-900/80 border border-slate-700 rounded-xl p-4 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500/50 focus:border-sky-500 text-sm leading-relaxed transition-all font-sans"
+              className="editorial-field w-full rounded-xl p-4 text-sm leading-relaxed transition-all font-sans"
             />
             <div className="flex justify-between items-center text-xs text-slate-500 mt-1">
               <span>Gemini AI automatically isolates verifiable claims from opinions</span>
@@ -251,7 +231,7 @@ export default function MultimodalInput({ onVerify, isLoading }) {
             </label>
             <div
               onClick={() => fileInputRef.current?.click()}
-              className="border-2 border-dashed border-slate-700 hover:border-sky-500 rounded-2xl p-8 text-center cursor-pointer transition-all bg-slate-900/40 hover:bg-slate-900/70 group"
+              className="upload-zone border-2 border-dashed rounded-2xl p-8 text-center cursor-pointer transition-all group"
             >
               <input
                 ref={fileInputRef}
@@ -328,7 +308,7 @@ export default function MultimodalInput({ onVerify, isLoading }) {
                 value={urlInput}
                 onChange={(e) => setUrlInput(e.target.value)}
                 placeholder="https://reuters.com/world/news-article-title..."
-                className="w-full bg-slate-900/80 border border-slate-700 rounded-xl pl-12 pr-4 py-3.5 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500/50 focus:border-sky-500 text-sm transition-all font-mono"
+                className="editorial-field w-full rounded-xl pl-12 pr-4 py-3.5 text-sm transition-all font-mono"
               />
             </div>
             <p className="text-xs text-slate-500 mt-1">
@@ -342,7 +322,7 @@ export default function MultimodalInput({ onVerify, isLoading }) {
           <button
             type="button"
             onClick={() => setShowContext(!showContext)}
-            className="text-xs font-medium text-slate-400 hover:text-sky-400 flex items-center space-x-1 transition-colors"
+            className="context-toggle text-xs font-medium flex items-center space-x-1 transition-colors"
           >
             <span>{showContext ? '− Hide optional background context' : '+ Add optional background context / source details'}</span>
           </button>
@@ -354,7 +334,7 @@ export default function MultimodalInput({ onVerify, isLoading }) {
                 onChange={(e) => setContextInput(e.target.value)}
                 placeholder="Optional notes, platform where seen (e.g. WhatsApp, X/Twitter, Telegram), date seen..."
                 rows={2}
-                className="w-full bg-slate-900/60 border border-slate-700/80 rounded-xl p-3 text-slate-200 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500/50 text-xs"
+                className="editorial-field w-full rounded-xl p-3 text-xs"
               />
             </div>
           )}
@@ -370,11 +350,7 @@ export default function MultimodalInput({ onVerify, isLoading }) {
           <button
             type="submit"
             disabled={!canSubmit() || isLoading}
-            className={`w-full sm:w-auto px-8 py-3.5 rounded-xl font-bold text-sm flex items-center justify-center space-x-2 transition-all shadow-lg ${
-              canSubmit() && !isLoading
-                ? 'bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white shadow-sky-500/25 cursor-pointer hover:shadow-sky-500/40'
-                : 'bg-slate-700 text-slate-400 cursor-not-allowed opacity-60'
-            }`}
+            className="submit-button w-full sm:w-auto px-8 py-3.5 rounded-xl font-bold text-sm flex items-center justify-center space-x-2 transition-all"
           >
             <span>{isLoading ? 'Verifying...' : 'Analyze & Verify'}</span>
             <ArrowRight className="w-4 h-4" />
