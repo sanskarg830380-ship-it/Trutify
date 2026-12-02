@@ -166,6 +166,19 @@ async function runServicesTests() {
     assert(capturedUrl.endsWith('/api/health'), 'getHealth targets /api/health');
     assert(capturedOptions.method === 'GET', 'getHealth uses GET method');
 
+    let caughtNetworkError = null;
+    try {
+      await getHealth(async () => {
+        throw new Error('connection refused');
+      });
+    } catch (e) {
+      caughtNetworkError = e;
+    }
+    assert(
+      caughtNetworkError?.message.includes('port 5000'),
+      'Network errors identify the Node.js API Gateway port'
+    );
+
   } catch (err) {
     console.error(`💥 Unexpected test failure: ${err.message}`, err);
     failed++;

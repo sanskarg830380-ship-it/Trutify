@@ -84,7 +84,7 @@ async function safeFetch(url, options = {}, defaultErrorMsg = 'Request failed', 
     res = await fetchImpl(url, options);
   } catch (netErr) {
     const error = new Error(
-      `Cannot connect to Trutify backend server at "${url}". Ensure the Node.js API Gateway is running on port 8000. (${netErr.message})`
+      `Cannot connect to Trutify backend server at "${url}". Ensure the Node.js API Gateway is running on port 5000. (${netErr.message})`
     );
     error.code = 'NETWORK_ERROR';
     throw error;
