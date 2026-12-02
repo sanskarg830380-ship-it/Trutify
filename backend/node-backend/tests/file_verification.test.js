@@ -117,26 +117,32 @@ async function runFileVerificationTests() {
     });
     const validData = await validRes.json();
 
-    assert(validRes.status === 200, 'POST /api/verify/file returns HTTP 200 for valid PDF');
-    assert(validData.success === true, 'Response indicates success: true');
-    assert(validData.file.mimetype === 'application/pdf', 'File mimetype is preserved');
-    assert(validData.file.original_name === 'un_charter.pdf', 'Original filename is preserved');
-    assert(validData.extracted_text.includes('United Nations was established in 1945'), 'Extracted text matches uploaded document');
-    assert(validData.extraction !== undefined, 'Claim extraction was performed on document text');
+    if (!process.env.GEMINI_API_KEY) {
+      assert(
+        validRes.status === 503 && validData.error.code === 'API_KEY_MISSING',
+        'Valid PDF reports the missing Gemini API key after text extraction'
+      );
+    } else {
+      assert(validRes.status === 200, 'POST /api/verify/file returns HTTP 200 for valid PDF');
+      assert(validData.success === true, 'Response indicates success: true');
+      assert(validData.file.mimetype === 'application/pdf', 'File mimetype is preserved');
+      assert(validData.file.original_name === 'un_charter.pdf', 'Original filename is preserved');
+      assert(validData.extracted_text.includes('United Nations was established in 1945'), 'Extracted text matches uploaded document');
+      assert(validData.extraction !== undefined, 'Claim extraction was performed on document text');
+    }
 
     console.log(`\n=========================================`);
     console.log(`Total Passed: ${passed} | Failed: ${failed}`);
     console.log(`=========================================`);
 
-    if (failed > 0) {
-      process.exit(1);
-    }
   } catch (err) {
     console.error('Fatal test error:', err);
-    process.exit(1);
+    failed++;
   } finally {
-    server.close();
+    await new Promise((resolve) => server.close(resolve));
   }
+
+  if (failed > 0) process.exitCode = 1;
 }
 
 runFileVerificationTests();

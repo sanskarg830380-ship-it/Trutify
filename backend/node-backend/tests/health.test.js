@@ -30,9 +30,17 @@ async function runTests() {
     // Test 2: Health check endpoint
     const healthRes = await fetch(`${baseUrl}/api/health`);
     const healthData = await healthRes.json();
-    assert(healthRes.status === 200, 'Health endpoint returns HTTP 200');
+    const pythonStatus = healthData.data.dependencies.pythonVerificationService.status;
+    const isHealthy = pythonStatus === 'healthy';
+    assert(
+      healthRes.status === (isHealthy ? 200 : 207),
+      'Health endpoint status reflects Python service availability'
+    );
     assert(healthData.success === true, 'Health response indicates success: true');
-    assert(healthData.data.status === 'healthy', 'Health status is "healthy"');
+    assert(
+      healthData.data.status === (isHealthy ? 'healthy' : 'degraded'),
+      'Health status reflects Python service availability'
+    );
     assert(typeof healthData.data.uptime === 'number', 'Uptime is returned as a number');
 
     // Test 3: 404 Route Not Found handling
@@ -55,15 +63,14 @@ async function runTests() {
     console.log(`Total Passed: ${passed} | Failed: ${failed}`);
     console.log(`=========================================`);
 
-    if (failed > 0) {
-      process.exit(1);
-    }
   } catch (err) {
     console.error('Fatal test error:', err);
-    process.exit(1);
+    failed++;
   } finally {
-    server.close();
+    await new Promise((resolve) => server.close(resolve));
   }
+
+  if (failed > 0) process.exitCode = 1;
 }
 
 runTests();
